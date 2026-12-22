@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>整蛊</title>
+</head>
+<body>
+<script>
+    function test(){
+        let a = prompt("请大声说出我是猪！");
+        // 点击取消就退出，不会死循环
+        if(a === null) return;
+        if(a === "我是猪"){
+            alert("哈哈，我也觉得你是猪！");
+        }else{
+            alert("不行，你要说我是猪！");
+            test();
+        }
+    }
+    test();
+</script>
+</body>
+</html>
