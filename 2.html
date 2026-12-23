@@ -221,7 +221,7 @@ p{line-height:1.75}
   <div class="examiner">
     <div class="ex-avatar">🤖</div>
     <div class="ex-wrap">
-      <div class="ex-name">体检官 2333</div>
+      <div class="ex-name">体检官 <span id="ex-no">2026</span></div>
       <div class="ex-bubble" id="examiner-text">样本已接入，体检马上开始，祝您好运。</div>
     </div>
   </div>
@@ -413,7 +413,7 @@ p{line-height:1.75}
       }).catch(function(){})
     : Promise.resolve();
 
-  /* ---------- 体检官 2333 ---------- */
+  /* ---------- 体检官 ---------- */
   function setExaminer(text){
     var el = $('#examiner-text');
     if (!el || !text) return;
@@ -483,6 +483,8 @@ p{line-height:1.75}
       if (k === 3){
         await Promise.race([counterReady, new Promise(function(r){ setTimeout(r, 1500); })]);
         counterFinal = true;
+        var exNo = $('#ex-no');
+        if (exNo) exNo.textContent = String(sampleNo);
         lines[3] = { t:'恭喜，您被选为「人类受骗研究中心」第 ' + sampleNo + ' 号样本。', c:'hl' };
       }
       var div = document.createElement('div');
@@ -975,7 +977,7 @@ p{line-height:1.75}
           '<p class="cert-line">兹认证 <b>您</b> 为</p>' +
           '<p class="cert-title">民间整蛊艺术家</p>' +
           '<p class="cert-desc">精通：一本正经胡说八道、假装科学测试、让人自愿点按钮</p>' +
-          '<p class="cert-meta">有效期：直到被朋友拉黑<br>编号：2333-EGG-A</p>' +
+          '<p class="cert-meta">有效期：直到被朋友拉黑<br>编号：' + sampleNo + '-EGG-A</p>' +
         '</div>'
       );
     }
