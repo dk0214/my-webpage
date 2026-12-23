@@ -314,7 +314,7 @@ p{line-height:1.75}
       <div class="report-card">
         <div class="report-head"><span>人类受骗研究中心</span><span class="stamp">已受理</span></div>
         <h3>免费防整蛊体检报告</h3>
-        <p class="muted small">样本编号：2333　姓名：自愿样本</p>
+        <p class="muted small" id="report-meta">样本编号：2026　姓名：自愿样本</p>
         <ul class="scores">
           <li>
             <div class="srow"><span>反应速度</span><b>3 分</b></div>
@@ -373,7 +373,7 @@ p{line-height:1.75}
     <div class="btn-row">
       <button class="btn btn-primary" id="again-btn">再玩一次</button>
     </div>
-    <p class="footer-note">本页面不收集任何数据，我们的服务器是一台电饭煲。</p>
+    <p class="footer-note">本页面不收集您的个人数据，只用一个计数器数数（服务器是一台电饭煲）。</p>
     <p class="secret-line" id="secret-line">别点，点十次会有事发生。</p>
   </section>
 </main>
@@ -391,6 +391,27 @@ p{line-height:1.75}
   'use strict';
   var $ = function(s){ return document.querySelector(s); };
   var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* ---------- 全球样本编号计数器 ---------- */
+  var COUNTER_URL = 'https://abacus.jasoncameron.dev/hit/you-nai-xiao-gen-ban/prank-samples';
+  var sampleNo = 2026;
+  var counterFinal = false;
+  try {
+    var cachedNo = parseInt(localStorage.getItem('prank_sample_cache') || '0', 10);
+    if (cachedNo >= 2026) sampleNo = cachedNo;
+  } catch (e) {}
+  var counterReady = (typeof fetch === 'function')
+    ? fetch(COUNTER_URL, { cache: 'no-store' }).then(function(r){
+        if (!r.ok) throw new Error('bad status');
+        return r.json();
+      }).then(function(d){
+        var v = parseInt(d && d.value, 10);
+        if (!counterFinal && v > 0){
+          sampleNo = 2025 + v;
+          try { localStorage.setItem('prank_sample_cache', String(sampleNo)); } catch (e2) {}
+        }
+      }).catch(function(){})
+    : Promise.resolve();
 
   /* ---------- 体检官 2333 ---------- */
   function setExaminer(text){
@@ -456,9 +477,14 @@ p{line-height:1.75}
       { t:'人类受骗研究中心 · 免费防整蛊体检', c:'accent' },
       { t:'您好，请问是……算了，不用回答。', c:'' },
       { t:'您的朋友已经把链接发给了您。', c:'' },
-      { t:'恭喜，您被选为「人类受骗研究中心」第 2333 号样本。', c:'hl' }
+      { t:'恭喜，您被选为「人类受骗研究中心」第 ' + sampleNo + ' 号样本。', c:'hl' }
     ];
     for (var k = 0; k < lines.length; k++){
+      if (k === 3){
+        await Promise.race([counterReady, new Promise(function(r){ setTimeout(r, 1500); })]);
+        counterFinal = true;
+        lines[3] = { t:'恭喜，您被选为「人类受骗研究中心」第 ' + sampleNo + ' 号样本。', c:'hl' };
+      }
       var div = document.createElement('div');
       div.className = 'line ' + lines[k].c;
       box.appendChild(div);
@@ -865,6 +891,7 @@ p{line-height:1.75}
     pressedRed = false;
     autoPassed = false;
     $('#calm-note').hidden = true;
+    $('#report-meta').textContent = '样本编号：' + sampleNo + '　姓名：自愿样本';
     setExaminer('最后一步了，真的。');
     $('#report-loading').hidden = false;
     $('#report-result').hidden = true;
