@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>人类受骗研究中心 · 免费防整蛊体检</title>
+<style>
+:root{
+  --bg:#07090f;
+  --card:#121621;
+  --card2:#1a2030;
+  --line:#262e42;
+  --text:#eef1f7;
+  --muted:#8b94a9;
+  --primary:#5b8cff;
+  --primary2:#7c5cff;
+  --danger:#ff3b5c;
+  --gold:#ffd166;
+  --green:#3ddc97;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  display:flex;
+  padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+.bg-glow{position:fixed;inset:0;pointer-events:none;background:
+  radial-gradient(600px 300px at 15% 0%, rgba(91,140,255,.18), transparent 70%),
+  radial-gradient(520px 300px at 90% 100%, rgba(124,92,255,.16), transparent 70%);}
+main{width:100%;max-width:560px;margin:auto;position:relative;z-index:1}
+.scene{
+  background:rgba(18,22,33,.92);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:26px 22px;
+  box-shadow:0 24px 60px rgba(0,0,0,.5);
+  animation:pop .35s ease both;
+}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.fade{animation:pop .35s ease both}
+
+.tag{display:inline-block;font-size:12px;letter-spacing:1px;color:#9db4ff;background:rgba(91,140,255,.12);border:1px solid rgba(91,140,255,.25);padding:5px 10px;border-radius:99px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:22px;line-height:1.5;font-weight:800}
+p{line-height:1.75}
+.muted{color:var(--muted);margin:6px 0;font-size:15px}
+.dim{color:var(--muted)}
+.small{font-size:12px}
+
+.btn{appearance:none;-webkit-appearance:none;width:100%;border:1px solid transparent;border-radius:14px;padding:14px 18px;font-size:16px;font-weight:700;font-family:inherit;color:#fff;cursor:pointer;transition:transform .15s,background .2s,border-color .2s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary2));box-shadow:0 8px 24px rgba(91,140,255,.35)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+.btn-row{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+
+/* ---------- 序幕 ---------- */
+.terminal{min-height:230px;font-size:17px;line-height:1.9}
+.terminal .line{min-height:1.9em}
+.terminal .accent{font-size:13px;letter-spacing:2px;color:#9db4ff;margin-bottom:8px;min-height:1.6em}
+.terminal .hl{color:var(--gold);font-weight:700}
+.intro-hint{font-size:11px;color:#4b5468;text-align:right;margin:6px 0 0}
+
+/* ---------- 第一幕 ---------- */
+.countdown{font-size:72px;font-weight:900;text-align:center;margin:18px 0 10px;background:linear-gradient(135deg,#8fb0ff,#c0a8ff);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+.arena{margin:22px 0 6px;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.trap-btn{width:212px;min-height:78px;border-radius:20px;border:none;font-size:20px;font-weight:800;font-family:inherit;color:#0b0d12;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .18s,background .25s,box-shadow .25s}
+.trap-btn:active{transform:scale(.95)}
+.trap-btn.c0{background:var(--gold)}
+.trap-btn.c1{background:var(--danger);color:#fff}
+.trap-btn.c2{background:var(--green)}
+.trap-btn.c3{background:var(--primary);color:#fff}
+.hint{min-height:22px;margin:0;font-size:13px;color:var(--gold);text-align:center;opacity:0;transition:opacity .2s}
+.hint.show{opacity:1}
+.result-box{margin-top:18px}
+.big{font-size:26px;font-weight:900;margin:0 0 6px;line-height:1.4}
+.progress{height:10px;background:#1e2537;border-radius:99px;overflow:hidden;margin:14px 0}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--primary2));border-radius:99px;transition:width .35s ease}
+#react-bar{transition:width 2.2s cubic-bezier(.2,.7,.2,1)}
+.status{min-height:26px;font-size:16px;font-weight:700;margin:8px 0 4px;color:#fff}
+.next-btn{margin-top:16px}
+
+/* ---------- 第二幕 ---------- */
+.q-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:10px}
+.q-sub{color:#5b6478}
+.options{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.opt{width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:16px;font-family:inherit;line-height:1.5;cursor:pointer;transition:transform .12s,border-color .2s,background .2s}
+.opt:hover{border-color:#3b4a6e;background:#1f2638}
+.opt:active{transform:scale(.98)}
+.opt:disabled{cursor:default}
+.opt.locked:not(.picked){opacity:.5}
+.opt.picked{border-color:var(--primary);background:rgba(91,140,255,.14)}
+.response{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(61,220,151,.08);border:1px solid rgba(61,220,151,.25);color:#c9f3e1;font-size:15px;line-height:1.65}
+#q-next{margin-top:16px}
+#loading-view{text-align:center;padding:44px 0}
+.loader-dots{display:flex;justify-content:center;gap:8px;margin-bottom:18px}
+.loader-dots span{width:10px;height:10px;border-radius:50%;background:var(--primary);animation:bounce 1s infinite ease-in-out}
+.loader-dots span:nth-child(2){animation-delay:.15s}
+.loader-dots span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-8px);opacity:1}}
+#loading-line{color:var(--muted);font-size:16px;min-height:28px;margin:0;opacity:0;transition:opacity .2s}
+#loading-line.show{opacity:1}
+
+/* ---------- 第三幕 ---------- */
+#report-loading h2{margin-bottom:14px}
+.big-num{font-size:40px;font-weight:900;margin:6px 0;color:#fff}
+.big-num span{font-variant-numeric:tabular-nums}
+#report-stall{min-height:26px}
+#red-wrap{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line);text-align:center;animation:pop .35s ease both}
+.warning{color:var(--gold);font-weight:700;margin:0 0 14px;font-size:16px}
+.red-btn{width:100%;max-width:300px;min-height:96px;border-radius:24px;border:none;font-size:28px;font-weight:900;font-family:inherit;color:#fff;background:linear-gradient(145deg,#ff4d6d,#d91e46);box-shadow:0 14px 40px rgba(255,61,92,.4),inset 0 -4px 0 rgba(0,0,0,.18);cursor:pointer;animation:redPulse 1.6s infinite}
+.red-btn:active{transform:scale(.97)}
+@keyframes redPulse{0%,100%{box-shadow:0 14px 40px rgba(255,61,92,.4),inset 0 -4px 0 rgba(0,0,0,.18)}50%{box-shadow:0 14px 54px rgba(255,61,92,.7),inset 0 -4px 0 rgba(0,0,0,.18)}}
+.tiny{font-size:11px;color:#6b7690;margin:10px 0 0;text-align:center}
+.report-card{border:1px solid #2c3650;border-radius:18px;padding:18px 16px;background:linear-gradient(160deg,#161c2c,#10141f)}
+.report-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);letter-spacing:1px}
+.stamp{color:var(--danger);border:1px solid rgba(255,59,92,.5);padding:2px 8px;border-radius:6px;transform:rotate(6deg);font-weight:700;letter-spacing:0}
+.report-card h3{margin:12px 0 4px;font-size:20px}
+.scores{list-style:none;padding:0;margin:16px 0 8px}
+.scores li{margin:12px 0}
+.srow{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.srow b{color:#fff}
+.scores .progress{margin:0;height:8px}
+.scores .progress-bar{transition:none}
+.level{margin:16px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:15px}
+.level strong{color:var(--gold);font-size:20px;cursor:pointer;display:inline-block;user-select:none}
+.level strong.jump{animation:jump .3s ease}
+@keyframes jump{50%{transform:scale(1.3) rotate(-5deg)}}
+.fail-note{margin:14px 0 0;font-size:14px;color:var(--gold);font-weight:700;text-align:center}
+
+/* ---------- 第四幕 ---------- */
+.twist-lines p{opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;margin:14px 0;font-size:17px}
+.twist-lines p.show{opacity:1;transform:none}
+.twist-lines .dim{color:var(--muted)}
+.twist-lines .reveal-big{font-size:22px;font-weight:800;line-height:1.55;margin-top:20px;color:#fff}
+.twist-lines b{color:var(--danger)}
+.share-box{margin-top:18px;padding:16px;border:1px dashed var(--line);border-radius:16px;background:rgba(255,255,255,.02)}
+.share-title{margin:0;font-size:14px;color:var(--muted)}
+.share-text{background:#0d1019;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;line-height:1.7;color:var(--muted);word-break:break-all;user-select:all;margin:10px 0 2px}
+.sent-note{margin:12px 0 0;font-size:14px;color:var(--green);font-weight:700;text-align:center}
+#to-ending{margin-top:12px}
+
+/* ---------- 终幕 ---------- */
+.cert-badge{display:inline-block;margin:14px 0 6px;padding:10px 16px;border-radius:99px;background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.35);color:var(--gold);font-weight:700;font-size:15px}
+.footer-note{font-size:12px;color:#5b6478;margin:22px 0 0;text-align:center}
+.secret-line{font-size:11px;color:#2f3648;text-align:center;margin:8px 0 0;cursor:pointer;user-select:none;transition:color .25s}
+.secret-line:hover{color:#5a6785}
+
+/* ---------- 弹窗 / 闪白 ---------- */
+.modal-mask{position:fixed;inset:0;background:rgba(3,5,10,.74);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:80;animation:fadeIn .2s ease both}
+.modal{position:relative;width:100%;max-width:420px;background:#151a28;border:1px solid var(--line);border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .3s ease both;max-height:86vh;overflow:auto}
+.modal-close{position:absolute;top:8px;right:14px;background:none;border:none;color:var(--muted);font-size:28px;line-height:1;cursor:pointer;padding:4px}
+.modal h3{margin:10px 0 12px;font-size:21px}
+.modal p{margin:8px 0;color:var(--muted);font-size:15px}
+.modal .btn{margin-top:16px}
+.modal-icon{font-size:44px;line-height:1}
+.cert{border:1px solid rgba(255,209,102,.45);border-radius:16px;padding:22px 14px;background:linear-gradient(160deg,rgba(255,209,102,.12),rgba(255,209,102,.02))}
+.cert-seal{font-size:40px;line-height:1}
+.cert-kicker{font-size:11px;letter-spacing:3px;color:rgba(255,209,102,.75);margin:8px 0 2px}
+.cert h3{margin:6px 0 12px;font-size:20px;color:var(--gold)}
+.cert p{margin:6px 0}
+.cert-line b{color:#fff}
+.cert-title{font-size:25px;font-weight:900;color:var(--gold);letter-spacing:2px}
+.cert-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-top:12px !important}
+.cert-meta{font-size:11px;color:#7a8499;line-height:1.8;margin-top:12px !important}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:90}
+.flash.go{animation:flash .5s ease-out}
+@keyframes flash{0%{opacity:0}12%{opacity:.95}100%{opacity:0}}
+
+@media (max-width:420px){
+  .scene{padding:22px 16px;border-radius:20px}
+  h2{font-size:20px}
+  .terminal{font-size:16px}
+  .countdown{font-size:64px}
+  .twist-lines p{font-size:16px}
+  .twist-lines .reveal-big{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<main>
+  <!-- 序幕 -->
+  <section class="scene active" id="scene-intro">
+    <div class="terminal" id="intro-lines"></div>
+    <p class="intro-hint">（点击屏幕可跳过）</p>
+    <div class="btn-row" id="intro-btns" hidden>
+      <button class="btn btn-ghost" id="btn-quit">我不玩了</button>
+      <button class="btn btn-primary" id="btn-start">开始体检（不敢点就点这个）</button>
+    </div>
+  </section>
+
+  <!-- 第一幕 -->
+  <section class="scene" id="scene-react">
+    <div class="tag">第一幕 · 反应力测试</div>
+    <h2>3 秒内点击黑色按钮</h2>
+    <p class="muted">测试开始后计时，手别抖。</p>
+    <div class="countdown" id="react-countdown">3</div>
+    <div class="arena" id="react-arena" hidden>
+      <button class="trap-btn c0" id="trap-btn">点我</button>
+      <p class="hint" id="react-hint"></p>
+    </div>
+    <div class="result-box" id="react-result" hidden>
+      <p class="big">超时！</p>
+      <p class="muted">不过没关系，这关本来就不计分。</p>
+      <div class="progress"><div class="progress-bar" id="react-bar"></div></div>
+      <p class="status" id="react-status">正在分析反应速度…</p>
+    </div>
+    <button class="btn btn-primary next-btn" id="to-scene2" hidden>进入第二幕 →</button>
+  </section>
+
+  <!-- 第二幕 -->
+  <section class="scene" id="scene-2">
+    <div class="tag">第二幕 · 送命题三连</div>
+    <div id="q-view">
+      <div class="q-meta"><span id="q-counter">第 1 / 3 题</span><span class="q-sub">认真就输了</span></div>
+      <h2 id="q-text"></h2>
+      <div class="options" id="q-options"></div>
+      <div class="response" id="q-response" hidden></div>
+      <button class="btn btn-primary" id="q-next" hidden>下一题 →</button>
+    </div>
+    <div id="loading-view" hidden>
+      <div class="loader-dots"><span></span><span></span><span></span></div>
+      <p id="loading-line"></p>
+    </div>
+  </section>
+
+  <!-- 第三幕 -->
+  <section class="scene" id="scene-report">
+    <div class="tag">第三幕 · 最后一步</div>
+    <div id="report-loading">
+      <h2>正在录入体检信息…</h2>
+      <div class="progress"><div class="progress-bar" id="report-bar" style="transition:none"></div></div>
+      <p class="big-num"><span id="report-pct">0</span>%</p>
+      <p class="muted" id="report-stall">保持冷静，马上就好。</p>
+      <div id="red-wrap" hidden>
+        <p class="warning">就差最后一步：请按下红色按钮完成体检。</p>
+        <button class="red-btn" id="red-btn">不要按</button>
+        <p class="tiny">按了要负责</p>
+      </div>
+    </div>
+    <div id="report-result" hidden>
+      <div class="report-card">
+        <div class="report-head"><span>人类受骗研究中心</span><span class="stamp">已受理</span></div>
+        <h3>免费防整蛊体检报告</h3>
+        <p class="muted small">样本编号：2333　姓名：自愿样本</p>
+        <ul class="scores">
+          <li>
+            <div class="srow"><span>反应速度</span><b>3 分</b></div>
+            <div class="progress"><div class="progress-bar" style="width:3%"></div></div>
+          </li>
+          <li>
+            <div class="srow"><span>警惕性</span><b>1 分</b></div>
+            <div class="progress"><div class="progress-bar" style="width:1%"></div></div>
+          </li>
+          <li>
+            <div class="srow"><span>好奇心</span><b>98 分</b></div>
+            <div class="progress"><div class="progress-bar" style="width:98%"></div></div>
+          </li>
+        </ul>
+        <p class="level">防整蛊等级：<strong id="egg-a">待提高</strong></p>
+      </div>
+      <p class="fail-note" id="fail-note">报告生成失败，因为您按了不该按的按钮。</p>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="retest-btn">重测</button>
+        <button class="btn btn-primary" id="to-twist">继续</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第四幕 -->
+  <section class="scene" id="scene-twist">
+    <div class="tag">第四幕 · 说正经的</div>
+    <div class="twist-lines" id="twist-lines">
+      <p>说正经的：<b>您被骗了。</b></p>
+      <p>整页没一句是真的。</p>
+      <p>您刚才认真做的所有题，答案没有被保存——因为……我们根本不在乎 😊</p>
+      <p class="dim">更关键的是，您已经点了这么久，现在您只需要往下滑……</p>
+      <p class="reveal-big">您已经是自愿样本了。<br>接下来，该您了。</p>
+    </div>
+    <div class="share-box" id="share-box" hidden>
+      <p class="share-title">把这份“体检”转给下一位朋友：</p>
+      <div class="share-text" id="share-text"></div>
+      <div class="btn-row" style="margin-top:14px">
+        <button class="btn btn-primary" id="copy-btn">一键复制转发文案</button>
+        <button class="btn btn-ghost" id="sent-btn">我已发送</button>
+      </div>
+      <p class="sent-note" id="sent-note" hidden>很好，现在你们俩都是样本了。</p>
+      <button class="btn btn-primary" id="to-ending" hidden>查看体检结局 →</button>
+    </div>
+  </section>
+
+  <!-- 终幕 -->
+  <section class="scene" id="scene-ending">
+    <div class="tag">终幕 · 体检结束</div>
+    <h2>恭喜，体检完成！</h2>
+    <p class="muted">综合结论：您是一位好奇心旺盛、警惕性有待提高、但非常有娱乐精神的朋友。</p>
+    <div class="cert-badge">🎓 民间整蛊爱好者 · 结业</div>
+    <p class="muted small">（其实没别的，就是希望您和朋友今天都笑一下。）</p>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="again-btn">再玩一次</button>
+    </div>
+    <p class="footer-note">本页面不收集任何数据，我们的服务器是一台电饭煲。</p>
+    <p class="secret-line" id="secret-line">别点，点十次会有事发生。</p>
+  </section>
+</main>
+
+<div class="modal-mask" id="modal-mask" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modal-close" aria-label="关闭">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<div class="flash" id="flash"></div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* ---------- 弹窗 ---------- */
+  function openModal(html){
+    $('#modal-body').innerHTML = html;
+    $('#modal-mask').hidden = false;
+  }
+  function closeModal(){ $('#modal-mask').hidden = true; }
+  window.closeModal = closeModal;
+  $('#modal-mask').addEventListener('click', function(e){
+    if (e.target === $('#modal-mask') || e.target.id === 'modal-close') closeModal();
+  });
+
+  /* ---------- 场景切换 ---------- */
+  var state = { skipIntro:false };
+  var introStarted = false;
+
+  function showScene(id){
+    $$('.scene').forEach(function(s){ s.classList.toggle('active', s.id === id); });
+    if (id === 'scene-react') startReact();
+    if (id === 'scene-2') startScene2();
+    if (id === 'scene-report') startReport();
+    if (id === 'scene-twist') startTwist();
+    if (id === 'scene-ending') startEnding();
+  }
+
+  /* ---------- 序幕 ---------- */
+  function sleep(ms){
+    return new Promise(function(r){ setTimeout(r, state.skipIntro ? 10 : ms); });
+  }
+  function typeLine(el, text, speed){
+    return new Promise(function(resolve){
+      var i = 0;
+      el.textContent = '';
+      var timer = setInterval(function(){
+        if (state.skipIntro) i = text.length;
+        if (i >= text.length){
+          el.textContent = text;
+          clearInterval(timer);
+          resolve();
+          return;
+        }
+        el.textContent = text.slice(0, ++i);
+      }, speed);
+    });
+  }
+  async function runIntro(){
+    if (introStarted) return;
+    introStarted = true;
+    var box = $('#intro-lines');
+    box.innerHTML = '';
+    var lines = [
+      { t:'人类受骗研究中心 · 免费防整蛊体检', c:'accent' },
+      { t:'您好，请问是……算了，不用回答。', c:'' },
+      { t:'您的朋友已经把链接发给了您。', c:'' },
+      { t:'恭喜，您被选为「人类受骗研究中心」第 2333 号样本。', c:'hl' }
+    ];
+    for (var k = 0; k < lines.length; k++){
+      var div = document.createElement('div');
+      div.className = 'line ' + lines[k].c;
+      box.appendChild(div);
+      await typeLine(div, lines[k].t, lines[k].c === 'accent' ? 45 : 30);
+      await sleep(420);
+    }
+    $('#intro-btns').hidden = false;
+  }
+  runIntro();
+
+  $('#scene-intro').addEventListener('click', function(e){
+    if (e.target.tagName === 'BUTTON') return;
+    state.skipIntro = true;
+  });
+
+  function setVisited(){ try { sessionStorage.setItem('prank_visited', '1'); } catch(e){} }
+  function wasVisited(){ try { return sessionStorage.getItem('prank_visited') === '1'; } catch(e){ return false; } }
+
+  function begin(){
+    setVisited();
+    showScene('scene-react');
+  }
+  $('#btn-start').addEventListener('click', begin);
+
+  var quitTexts = ['真的不玩了？', '确定？', '其实两个按钮是一样的 😏'];
+  var quitIdx = 0;
+  $('#btn-quit').addEventListener('click', function(){
+    if (quitIdx < quitTexts.length){
+      $('#btn-quit').textContent = quitTexts[quitIdx++];
+    }
+    if (quitIdx >= quitTexts.length){
+      setTimeout(begin, 450);
+    }
+  });
+
+  /* ---------- 第一幕：反应力测试 ---------- */
+  var trapTexts = ['点我', '别点我', '点我你试试', '点了要负责'];
+  var trapClasses = ['c0', 'c1', 'c2', 'c3'];
+  var reactCycle = null;
+
+  function startReact(){
+    var cd = $('#react-countdown'), arena = $('#react-arena'), res = $('#react-result');
+    var bar = $('#react-bar'), next = $('#to-scene2'), hint = $('#react-hint');
+    res.hidden = true; next.hidden = true; arena.hidden = true; cd.hidden = false;
+    hint.textContent = ''; hint.classList.remove('show');
+    bar.style.transition = 'none';
+    bar.style.width = '0%';
+    void bar.offsetWidth;
+    bar.style.transition = '';
+    $('#react-status').textContent = '正在分析反应速度…';
+    cd.textContent = '3';
+    var n = 3;
+    var cdTimer = setInterval(function(){
+      n--;
+      if (n > 0){
+        cd.textContent = String(n);
+      } else {
+        clearInterval(cdTimer);
+        cd.textContent = '开始！';
+        setTimeout(function(){
+          cd.hidden = true;
+          arena.hidden = false;
+          startCycle();
+        }, 480);
+      }
+    }, 800);
+  }
+
+  function startCycle(){
+    var trap = $('#trap-btn');
+    var idx = 0;
+    trap.className = 'trap-btn c0';
+    trap.textContent = trapTexts[0];
+    reactCycle = setInterval(function(){
+      idx = (idx + 1) % trapTexts.length;
+      trap.className = 'trap-btn ' + trapClasses[idx];
+      trap.textContent = trapTexts[idx];
+    }, 800);
+    setTimeout(finishReact, 3000);
+  }
+
+  $('#trap-btn').addEventListener('click', function(){
+    if (!reactCycle) return;
+    var hint = $('#react-hint');
+    hint.textContent = '这是彩色的，不算！再找找黑色按钮…';
+    hint.classList.remove('show');
+    void hint.offsetWidth;
+    hint.classList.add('show');
+  });
+
+  function finishReact(){
+    clearInterval(reactCycle);
+    reactCycle = null;
+    $('#react-arena').hidden = true;
+    var res = $('#react-result');
+    res.hidden = false;
+    res.classList.remove('fade');
+    void res.offsetWidth;
+    res.classList.add('fade');
+    $('#react-bar').style.width = '100%';
+    var status = $('#react-status');
+    setTimeout(function(){ status.textContent = '正在对比数据库…'; }, 800);
+    setTimeout(function(){ status.textContent = '结果：比树懒快 0.3 秒 🦥'; }, 1700);
+    setTimeout(function(){ $('#to-scene2').hidden = false; }, 2400);
+  }
+
+  $('#to-scene2').addEventListener('click', function(){ showScene('scene-2'); });
+
+  /* ---------- 第二幕：送命题三连 ---------- */
+  var questions = [
+    {
+      q: '一列火车从 A 地出发，时速 120 公里；另一列从 B 地出发，时速 80 公里，两车相向而行。请问——',
+      options: [
+        { t:'火车上盒饭多少钱？', r:'思路清奇，但标准答案是「关我什么事」。' },
+        { t:'关我什么事', r:'答对了！你有着超越年龄的成熟。' },
+        { t:'司机午饭吃了吗？', r:'很有人文关怀，但标准答案是「关我什么事」。' },
+        { t:'能退票吗？', r:'……好像也行，但标准答案是「关我什么事」。' }
+      ]
+    },
+    {
+      q: '你最好的朋友掉进水里了，你先？',
+      options: [
+        { t:'先拍视频', r:'很好，素材有了，记得开防抖。' },
+        { t:'先发朋友圈', r:'定位记得打开，方便他家人看到。' },
+        { t:'先确认是不是他整我', r:'警惕性满分！这很合理。' },
+        { t:'先给他点个赞', r:'点赞之交，名副其实。' }
+      ]
+    },
+    {
+      q: '请选择你不是的结果：',
+      options: [
+        { t:'A. 你是聪明人', r:'恭喜你承认了……等等，题目是「你不是」。你被自己将了一军。' },
+        { t:'B. 你刚才选了 A', r:'逻辑闭环了。但你没选 A，所以……算了，你赢了。' },
+        { t:'C. 我不识字', r:'不识字还能一路点到这里，天赋异禀。' }
+      ]
+    }
+  ];
+  var loaders = [
+    ['正在读取你的童年回忆…', '已跳过（太上头）'],
+    ['正在计算你的智商…', '余额不足，请充值']
+  ];
+  var qIndex = 0;
+
+  function startScene2(){
+    showQuestion(0);
+  }
+
+  function showQuestion(i){
+    qIndex = i;
+    var q = questions[i];
+    $('#loading-view').hidden = true;
+    var view = $('#q-view');
+    view.hidden = false;
+    view.classList.remove('fade');
+    void view.offsetWidth;
+    view.classList.add('fade');
+    $('#q-counter').textContent = '第 ' + (i + 1) + ' / ' + questions.length + ' 题';
+    $('#q-text').textContent = q.q;
+    var opts = $('#q-options');
+    opts.innerHTML = '';
+    opts.dataset.answered = '';
+    var resp = $('#q-response');
+    resp.hidden = true;
+    resp.textContent = '';
+    var next = $('#q-next');
+    next.hidden = true;
+    next.textContent = i === questions.length - 1 ? '进入第三幕 →' : '下一题 →';
+    q.options.forEach(function(o){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.textContent = o.t;
+      b.addEventListener('click', function(){
+        if (opts.dataset.answered === '1') return;
+        opts.dataset.answered = '1';
+        Array.prototype.forEach.call(opts.children, function(c){
+          c.disabled = true;
+          c.classList.add('locked');
+        });
+        b.classList.add('picked');
+        resp.textContent = o.r;
+        resp.hidden = false;
+        next.hidden = false;
+      });
+      opts.appendChild(b);
+    });
+  }
+
+  $('#q-next').addEventListener('click', function(){
+    if (qIndex < questions.length - 1){
+      runLoader(loaders[qIndex]).then(function(){ showQuestion(qIndex + 1); });
+    } else {
+      showScene('scene-report');
+    }
+  });
+
+  function runLoader(lines){
+    return new Promise(function(resolve){
+      $('#q-view').hidden = true;
+      var lv = $('#loading-view');
+      lv.hidden = false;
+      lv.classList.remove('fade');
+      void lv.offsetWidth;
+      lv.classList.add('fade');
+      var lineEl = $('#loading-line');
+      var idx = 0;
+      var step = function(){
+        if (idx >= lines.length){ setTimeout(resolve, 400); return; }
+        lineEl.textContent = lines[idx];
+        lineEl.classList.remove('show');
+        void lineEl.offsetWidth;
+        lineEl.classList.add('show');
+        idx++;
+        setTimeout(step, 900);
+      };
+      step();
+    });
+  }
+
+  /* ---------- 第三幕：99% 与红按钮 ---------- */
+  var reportRaf = 0;
+  var reportTimers = [];
+
+  function startReport(){
+    reportTimers.forEach(clearTimeout);
+    reportTimers.length = 0;
+    cancelAnimationFrame(reportRaf);
+    $('#report-loading').hidden = false;
+    $('#report-result').hidden = true;
+    $('#red-wrap').hidden = true;
+    $('#report-bar').style.width = '0%';
+    $('#report-pct').textContent = '0';
+    $('#report-stall').textContent = '保持冷静，马上就好。';
+    $('#fail-note').textContent = '报告生成失败，因为您按了不该按的按钮。';
+    var rt = $('#retest-btn');
+    rt.textContent = '重测';
+    rt.disabled = false;
+    var bar = $('#report-bar'), pct = $('#report-pct');
+    var dur = 2200, t0 = performance.now();
+    function tick(now){
+      var p = Math.min(1, (now - t0) / dur);
+      var val = Math.min(99, Math.floor(p * 99));
+      bar.style.width = val + '%';
+      pct.textContent = String(val);
+      if (p < 1){
+        reportRaf = requestAnimationFrame(tick);
+      } else {
+        bar.style.width = '99%';
+        pct.textContent = '99';
+        reportTimers.push(setTimeout(function(){
+          $('#report-stall').textContent = '嗯？卡在 99% 了。';
+          reportTimers.push(setTimeout(function(){
+            $('#red-wrap').hidden = false;
+          }, 650));
+        }, 320));
+      }
+    }
+    reportRaf = requestAnimationFrame(tick);
+  }
+
+  $('#red-btn').addEventListener('click', function(){
+    if (!$('#report-result').hidden) return;
+    var flash = $('#flash');
+    flash.classList.remove('go');
+    void flash.offsetWidth;
+    flash.classList.add('go');
+    setTimeout(function(){
+      $('#report-loading').hidden = true;
+      var r = $('#report-result');
+      r.hidden = false;
+      r.classList.remove('fade');
+      void r.offsetWidth;
+      r.classList.add('fade');
+    }, 200);
+  });
+
+  /* 彩蛋 A：连点「待提高」5 次 */
+  var eggAClicks = 0;
+  $('#egg-a').addEventListener('click', function(){
+    eggAClicks++;
+    var el = $('#egg-a');
+    el.classList.remove('jump');
+    void el.offsetWidth;
+    el.classList.add('jump');
+    if (eggAClicks >= 5){
+      eggAClicks = 0;
+      openModal(
+        '<div class="cert">' +
+          '<div class="cert-seal">🏆</div>' +
+          '<div class="cert-kicker">CERTIFICATE</div>' +
+          '<h3>整蛊大师认证证书</h3>' +
+          '<p class="cert-line">兹认证 <b>您</b> 为</p>' +
+          '<p class="cert-title">民间整蛊艺术家</p>' +
+          '<p class="cert-desc">精通：一本正经胡说八道、假装科学测试、让人自愿点按钮</p>' +
+          '<p class="cert-meta">有效期：直到被朋友拉黑<br>编号：2333-EGG-A</p>' +
+        '</div>'
+      );
+    }
+  });
+
+  $('#retest-btn').addEventListener('click', function(){
+    $('#fail-note').textContent = '开玩笑的，不用重测。';
+    var rt = $('#retest-btn');
+    rt.textContent = '真的不用重测';
+    rt.disabled = true;
+  });
+
+  $('#to-twist').addEventListener('click', function(){ showScene('scene-twist'); });
+
+  /* ---------- 第四幕：反转与转发 ---------- */
+  var SHARE_TEXT = '我帮你测过了，这个测试超准，3 分钟，点进去就行：https://dk0214.github.io/my-webpage/2.html';
+  $('#share-text').textContent = SHARE_TEXT;
+  var twistTimer = 0;
+
+  function startTwist(){
+    clearTimeout(twistTimer);
+    var lines = $$('#twist-lines > p');
+    lines.forEach(function(el){ el.classList.remove('show'); });
+    $('#share-box').hidden = true;
+    $('#sent-note').hidden = true;
+    $('#to-ending').hidden = true;
+    var sent = $('#sent-btn');
+    sent.disabled = false;
+    sent.textContent = '我已发送';
+    $('#copy-btn').textContent = '一键复制转发文案';
+    var i = 0;
+    var step = function(){
+      if (i >= lines.length){
+        twistTimer = setTimeout(function(){
+          var box = $('#share-box');
+          box.hidden = false;
+          box.classList.remove('fade');
+          void box.offsetWidth;
+          box.classList.add('fade');
+        }, 350);
+        return;
+      }
+      lines[i].classList.add('show');
+      i++;
+      twistTimer = setTimeout(step, 680);
+    };
+    twistTimer = setTimeout(step, 300);
+  }
+
+  async function copyShare(){
+    try {
+      if (navigator.clipboard && window.isSecureContext){
+        await navigator.clipboard.writeText(SHARE_TEXT);
+        return true;
+      }
+    } catch (e) {}
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = SHARE_TEXT;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e2){ return false; }
+  }
+
+  $('#copy-btn').addEventListener('click', async function(){
+    var ok = await copyShare();
+    var btn = $('#copy-btn');
+    btn.textContent = ok ? '已复制，去发给朋友吧 ✅' : '复制失败，请长按上方文案手动复制';
+    if (ok){
+      setTimeout(function(){
+        if (!btn.disabled) btn.textContent = '再复制一次';
+      }, 2200);
+    }
+  });
+
+  $('#sent-btn').addEventListener('click', function(){
+    var btn = $('#sent-btn');
+    btn.disabled = true;
+    btn.textContent = '已发送 ✅';
+    var note = $('#sent-note');
+    note.hidden = false;
+    note.classList.remove('fade');
+    void note.offsetWidth;
+    note.classList.add('fade');
+    $('#to-ending').hidden = false;
+  });
+
+  $('#to-ending').addEventListener('click', function(){ showScene('scene-ending'); });
+
+  /* ---------- 终幕与彩蛋 ---------- */
+  var secretClicks = 0;
+  function startEnding(){
+    secretClicks = 0;
+  }
+  $('#secret-line').addEventListener('click', function(){
+    secretClicks++;
+    if (secretClicks >= 10){
+      secretClicks = 0;
+      openModal(
+        '<div class="modal-inner">' +
+          '<div class="modal-icon">🎉</div>' +
+          '<h3>终极彩蛋</h3>' +
+          '<p>最开始那个红色按钮，其实是可以不按的。</p>' +
+          '<p>恭喜您，整蛊毕业了。</p>' +
+          '<button class="btn btn-primary" onclick="closeModal()">收下这份祝福</button>' +
+        '</div>'
+      );
+    }
+  });
+
+  $('#again-btn').addEventListener('click', function(){ location.reload(); });
+
+  /* 彩蛋 C：刷新/回来的彩蛋 */
+  if (wasVisited()){
+    setTimeout(function(){
+      openModal(
+        '<div class="modal-inner">' +
+          '<div class="modal-icon">👀</div>' +
+          '<h3>您为什么要回来？</h3>' +
+          '<p>是不是刚才那句话让您感动了？</p>' +
+          '<button class="btn btn-primary" onclick="closeModal()">就是想笑一下</button>' +
+        '</div>'
+      );
+    }, 750);
+  }
+})();
+</script>
+</body>
+</html>
