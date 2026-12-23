@@ -34,6 +34,13 @@ body{
   radial-gradient(600px 300px at 15% 0%, rgba(91,140,255,.18), transparent 70%),
   radial-gradient(520px 300px at 90% 100%, rgba(124,92,255,.16), transparent 70%);}
 main{width:100%;max-width:560px;margin:auto;position:relative;z-index:1}
+.examiner{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;padding:0 2px}
+.ex-avatar{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#1b2336,#2a3450);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.ex-wrap{flex:1;min-width:0}
+.ex-name{font-size:11px;color:#6b7690;letter-spacing:1px;margin:0 0 3px 2px}
+.ex-bubble{display:inline-block;max-width:100%;background:rgba(26,32,48,.92);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:9px 12px;font-size:13px;line-height:1.6;color:#cfd6e6}
+.ex-bubble.pop{animation:exPop .28s ease}
+@keyframes exPop{0%{transform:scale(.96);opacity:.6}100%{transform:none;opacity:1}}
 .scene{
   display:none;
   background:rgba(18,22,33,.92);
@@ -111,7 +118,24 @@ p{line-height:1.75}
 #loading-line{color:var(--muted);font-size:16px;min-height:28px;margin:0;opacity:0;transition:opacity .2s}
 #loading-line.show{opacity:1}
 
-/* ---------- 第三幕 ---------- */
+/* ---------- 第三幕：人类验证 ---------- */
+.slider{position:relative;height:64px;margin:22px 0 10px;border-radius:16px;background:#0d1019;border:1px solid var(--line);overflow:hidden;user-select:none}
+.slider-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,rgba(91,140,255,.25),rgba(124,92,255,.35));pointer-events:none}
+.slider-thumb{position:absolute;left:4px;top:4px;width:56px;height:54px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;box-shadow:0 6px 18px rgba(91,140,255,.35);will-change:transform;z-index:1}
+.slider-thumb:active{cursor:grabbing}
+.slider.solved .slider-thumb{background:linear-gradient(135deg,#2bb673,#3ddc97);box-shadow:0 6px 18px rgba(61,220,151,.4)}
+.slider-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:#5b6478;letter-spacing:2px;pointer-events:none}
+.slider.solved .slider-label{color:#3ddc97;letter-spacing:1px}
+#slider-msg{min-height:26px}
+.hold-area{display:flex;flex-direction:column;align-items:center;margin:20px 0 6px}
+.hold-btn{width:190px;height:190px;border-radius:50%;border:none;font-family:inherit;font-size:19px;font-weight:800;color:#fff;background:radial-gradient(circle at 30% 25%,#7c9bff,#4b6fe0 60%,#3956b8);box-shadow:0 14px 40px rgba(91,140,255,.4),inset 0 -6px 0 rgba(0,0,0,.18);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .15s}
+.hold-btn.holding{animation:holdShake .28s infinite}
+.hold-btn.done{background:radial-gradient(circle at 30% 25%,#5fe3ab,#2bb673 60%,#1f9860)}
+@keyframes holdShake{0%,100%{transform:translate(0,0) scale(.97) rotate(0)}25%{transform:translate(-2px,1px) scale(.97) rotate(-2deg)}75%{transform:translate(2px,-1px) scale(.97) rotate(2deg)}}
+#hold-bar{transition:none}
+#hold-msg{min-height:26px;text-align:center}
+
+/* ---------- 第四幕 ---------- */
 #report-loading h2{margin-bottom:14px}
 .big-num{font-size:40px;font-weight:900;margin:6px 0;color:#fff}
 .big-num span{font-variant-numeric:tabular-nums}
@@ -121,9 +145,8 @@ p{line-height:1.75}
 .red-btn{width:100%;max-width:300px;min-height:96px;border-radius:24px;border:none;font-size:28px;font-weight:900;font-family:inherit;color:#fff;background:linear-gradient(145deg,#ff4d6d,#d91e46);box-shadow:0 14px 40px rgba(255,61,92,.4),inset 0 -4px 0 rgba(0,0,0,.18);cursor:pointer;animation:redPulse 1.6s infinite}
 .red-btn:active{transform:scale(.97)}
 @keyframes redPulse{0%,100%{box-shadow:0 14px 40px rgba(255,61,92,.4),inset 0 -4px 0 rgba(0,0,0,.18)}50%{box-shadow:0 14px 54px rgba(255,61,92,.7),inset 0 -4px 0 rgba(0,0,0,.18)}}
-.tiny{font-size:11px;color:#6b7690;margin:10px 0 0;text-align:center}
-.skip-btn{margin-top:14px;background:none;border:none;font-family:inherit;font-size:13px;color:#6b7690;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 8px}
-.skip-btn:hover{color:#9aa6bf}
+.tiny{font-size:11px;color:#6b7690;margin:10px 0 0;text-align:center;min-height:16px}
+.calm-note{margin:12px 0 0;padding:10px 12px;border-radius:12px;border:1px dashed rgba(255,209,102,.4);background:rgba(255,209,102,.07);color:var(--gold);font-size:13px;text-align:center;line-height:1.6}
 .report-card{border:1px solid #2c3650;border-radius:18px;padding:18px 16px;background:linear-gradient(160deg,#161c2c,#10141f)}
 .report-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);letter-spacing:1px}
 .stamp{color:var(--danger);border:1px solid rgba(255,59,92,.5);padding:2px 8px;border-radius:6px;transform:rotate(6deg);font-weight:700;letter-spacing:0}
@@ -154,6 +177,7 @@ p{line-height:1.75}
 
 /* ---------- 终幕 ---------- */
 .cert-badge{display:inline-block;margin:14px 0 6px;padding:10px 16px;border-radius:99px;background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.35);color:var(--gold);font-weight:700;font-size:15px}
+.cert-badge.calm{background:rgba(61,220,151,.1);border-color:rgba(61,220,151,.35);color:var(--green)}
 .footer-note{font-size:12px;color:#5b6478;margin:22px 0 0;text-align:center}
 .secret-line{font-size:11px;color:#2f3648;text-align:center;margin:8px 0 0;cursor:pointer;user-select:none;transition:color .25s}
 .secret-line:hover{color:#5a6785}
@@ -186,6 +210,7 @@ p{line-height:1.75}
   .countdown{font-size:64px}
   .twist-lines p{font-size:16px}
   .twist-lines .reveal-big{font-size:20px}
+  .hold-btn{width:168px;height:168px}
 }
 </style>
 </head>
@@ -193,6 +218,14 @@ p{line-height:1.75}
 <div class="bg-glow"></div>
 
 <main>
+  <div class="examiner">
+    <div class="ex-avatar">🤖</div>
+    <div class="ex-wrap">
+      <div class="ex-name">体检官 2333</div>
+      <div class="ex-bubble" id="examiner-text">样本已接入，体检马上开始，祝您好运。</div>
+    </div>
+  </div>
+
   <!-- 序幕 -->
   <section class="scene active" id="scene-intro">
     <div class="terminal" id="intro-lines"></div>
@@ -238,9 +271,34 @@ p{line-height:1.75}
     </div>
   </section>
 
-  <!-- 第三幕 -->
+  <!-- 第三幕：人类验证 -->
+  <section class="scene" id="scene-verify">
+    <div class="tag">第三幕 · 人类验证</div>
+    <div id="captcha-view">
+      <h2>请拖动滑块完成拼图</h2>
+      <p class="muted">证明您不是机器人（机器人一般没这么闲）。</p>
+      <div class="slider" id="slider">
+        <div class="slider-fill" id="slider-fill"></div>
+        <span class="slider-label" id="slider-label">向右拖动 →</span>
+        <div class="slider-thumb" id="slider-thumb">→</div>
+      </div>
+      <p class="status" id="slider-msg"></p>
+    </div>
+    <div id="hold-view" hidden>
+      <h2>请长按按钮 3 秒</h2>
+      <p class="muted">证明您的手是真的手。</p>
+      <div class="hold-area">
+        <button class="hold-btn" id="hold-btn">按住我</button>
+      </div>
+      <div class="progress"><div class="progress-bar" id="hold-bar"></div></div>
+      <p class="status" id="hold-msg">松开即失败</p>
+    </div>
+    <button class="btn btn-primary" id="to-scene-report" hidden>进入第四幕 →</button>
+  </section>
+
+  <!-- 第四幕 -->
   <section class="scene" id="scene-report">
-    <div class="tag">第三幕 · 最后一步</div>
+    <div class="tag">第四幕 · 最后一步</div>
     <div id="report-loading">
       <h2>正在录入体检信息…</h2>
       <div class="progress"><div class="progress-bar" id="report-bar" style="transition:none"></div></div>
@@ -249,9 +307,7 @@ p{line-height:1.75}
       <div id="red-wrap" hidden>
         <p class="warning">就差最后一步：请按下红色按钮完成体检。</p>
         <button class="red-btn" id="red-btn">不要按</button>
-        <p class="tiny">按了要负责</p>
-        <button class="skip-btn" id="skip-btn">我就不按，跳过这一步</button>
-        <p class="tiny" id="skip-hint"></p>
+        <p class="tiny" id="red-tiny">按了要负责</p>
       </div>
     </div>
     <div id="report-result" hidden>
@@ -274,6 +330,7 @@ p{line-height:1.75}
           </li>
         </ul>
         <p class="level">防整蛊等级：<strong id="egg-a">待提高</strong></p>
+        <p class="calm-note" id="calm-note" hidden>备注：您没有按按钮，定力 +10 分。</p>
       </div>
       <p class="fail-note" id="fail-note">报告生成失败，因为您按了不该按的按钮。</p>
       <div class="btn-row">
@@ -283,9 +340,9 @@ p{line-height:1.75}
     </div>
   </section>
 
-  <!-- 第四幕 -->
+  <!-- 第五幕 -->
   <section class="scene" id="scene-twist">
-    <div class="tag">第四幕 · 说正经的</div>
+    <div class="tag">第五幕 · 说正经的</div>
     <div class="twist-lines" id="twist-lines">
       <p>说正经的：<b>您被骗了。</b></p>
       <p>整页没一句是真的。</p>
@@ -311,6 +368,7 @@ p{line-height:1.75}
     <h2>恭喜，体检完成！</h2>
     <p class="muted">综合结论：您是一位好奇心旺盛、警惕性有待提高、但非常有娱乐精神的朋友。</p>
     <div class="cert-badge">🎓 民间整蛊爱好者 · 结业</div>
+    <div class="cert-badge calm" id="calm-badge" hidden>🧘 定力大师（居然真的没按）</div>
     <p class="muted small">（其实没别的，就是希望您和朋友今天都笑一下。）</p>
     <div class="btn-row">
       <button class="btn btn-primary" id="again-btn">再玩一次</button>
@@ -334,6 +392,16 @@ p{line-height:1.75}
   var $ = function(s){ return document.querySelector(s); };
   var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
 
+  /* ---------- 体检官 2333 ---------- */
+  function setExaminer(text){
+    var el = $('#examiner-text');
+    if (!el || !text) return;
+    el.textContent = text;
+    el.classList.remove('pop');
+    void el.offsetWidth;
+    el.classList.add('pop');
+  }
+
   /* ---------- 弹窗 ---------- */
   function openModal(html){
     $('#modal-body').innerHTML = html;
@@ -353,6 +421,7 @@ p{line-height:1.75}
     $$('.scene').forEach(function(s){ s.classList.toggle('active', s.id === id); });
     if (id === 'scene-react') startReact();
     if (id === 'scene-2') startScene2();
+    if (id === 'scene-verify') startVerify();
     if (id === 'scene-report') startReport();
     if (id === 'scene-twist') startTwist();
     if (id === 'scene-ending') startEnding();
@@ -431,6 +500,7 @@ p{line-height:1.75}
   var reactCycle = null;
 
   function startReact(){
+    setExaminer('手别抖，我盯着呢。');
     var cd = $('#react-countdown'), arena = $('#react-arena'), res = $('#react-result');
     var bar = $('#react-bar'), next = $('#to-scene2'), hint = $('#react-hint');
     res.hidden = true; next.hidden = true; arena.hidden = true; cd.hidden = false;
@@ -473,6 +543,7 @@ p{line-height:1.75}
 
   $('#trap-btn').addEventListener('click', function(){
     if (!reactCycle) return;
+    setExaminer('这是彩色的，眼睛还好吗？');
     var hint = $('#react-hint');
     hint.textContent = '这是彩色的，不算！再找找黑色按钮…';
     hint.classList.remove('show');
@@ -481,6 +552,7 @@ p{line-height:1.75}
   });
 
   function finishReact(){
+    setExaminer('记录在案：反应速度接近树懒。');
     clearInterval(reactCycle);
     reactCycle = null;
     $('#react-arena').hidden = true;
@@ -533,7 +605,11 @@ p{line-height:1.75}
   ];
   var qIndex = 0;
 
+  var quips = ['记下了，您的选择很……有个性。', '嗯……这个答案我会写进档案的。', '有意思，继续。'];
+  var quipIdx = 0;
+
   function startScene2(){
+    setExaminer('认真就输了，请作答。');
     showQuestion(0);
   }
 
@@ -556,7 +632,7 @@ p{line-height:1.75}
     resp.textContent = '';
     var next = $('#q-next');
     next.hidden = true;
-    next.textContent = i === questions.length - 1 ? '进入第三幕 →' : '下一题 →';
+    next.textContent = i === questions.length - 1 ? '进入人类验证 →' : '下一题 →';
     q.options.forEach(function(o){
       var b = document.createElement('button');
       b.type = 'button';
@@ -573,6 +649,7 @@ p{line-height:1.75}
         resp.textContent = o.r;
         resp.hidden = false;
         next.hidden = false;
+        setExaminer(quips[quipIdx++ % quips.length]);
       });
       opts.appendChild(b);
     });
@@ -582,7 +659,7 @@ p{line-height:1.75}
     if (qIndex < questions.length - 1){
       runLoader(loaders[qIndex]).then(function(){ showQuestion(qIndex + 1); });
     } else {
-      showScene('scene-report');
+      showScene('scene-verify');
     }
   });
 
@@ -609,14 +686,186 @@ p{line-height:1.75}
     });
   }
 
-  /* ---------- 第三幕：99% 与红按钮 ---------- */
-  var reportRaf = 0;
+  /* ---------- 第三幕：人类验证 ---------- */
+  var sliderAttempts = 0;
+  var sliderDragging = false;
+  var sliderStartX = 0, sliderOffset = 0, sliderMax = 0;
+  var holdInterval = null, holdStart = 0, holdOk = false, holdTimers = [];
+
+  function startVerify(){
+    sliderAttempts = 0;
+    sliderDragging = false;
+    sliderOffset = 0;
+    holdOk = false;
+    stopHold();
+    $('#captcha-view').hidden = false;
+    $('#hold-view').hidden = true;
+    $('#to-scene-report').hidden = true;
+    $('#slider-msg').textContent = '';
+    var sl = $('#slider');
+    sl.classList.remove('solved');
+    $('#slider-label').textContent = '向右拖动 →';
+    resetSliderThumb();
+    var hb = $('#hold-btn');
+    hb.disabled = false;
+    hb.className = 'hold-btn';
+    hb.textContent = '按住我';
+    $('#hold-bar').style.width = '0%';
+    $('#hold-msg').textContent = '松开即失败';
+    setExaminer('接下来验证一下您是不是人类。');
+  }
+
+  function resetSliderThumb(){
+    $('#slider-thumb').style.transform = 'translateX(0px)';
+    $('#slider-fill').style.width = '0px';
+  }
+
+  $('#slider-thumb').addEventListener('pointerdown', function(e){
+    if ($('#slider').classList.contains('solved')) return;
+    var sl = $('#slider');
+    sliderDragging = true;
+    sliderMax = Math.max(0, sl.clientWidth - $('#slider-thumb').offsetWidth - 8);
+    sliderStartX = e.clientX - sliderOffset;
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+
+  window.addEventListener('pointermove', function(e){
+    if (!sliderDragging) return;
+    var x = e.clientX - sliderStartX - 4;
+    x = Math.max(0, Math.min(sliderMax, x));
+    sliderOffset = x;
+    $('#slider-thumb').style.transform = 'translateX(' + x + 'px)';
+    $('#slider-fill').style.width = (x + 30) + 'px';
+  });
+
+  window.addEventListener('pointerup', function(){
+    if (!sliderDragging) return;
+    sliderDragging = false;
+    if ($('#slider').classList.contains('solved')) return;
+    var sl = $('#slider'), msg = $('#slider-msg');
+    if (sliderOffset < 24){
+      msg.textContent = '您好歹拖一下呀。';
+      sliderOffset = 0;
+      resetSliderThumb();
+      return;
+    }
+    sliderAttempts++;
+    if (sliderAttempts >= 3){
+      sl.classList.add('solved');
+      msg.textContent = '检测到您太像人类了，系统放宽标准，通过 ✅';
+      $('#slider-label').textContent = '人类认证通过 ✅';
+      sliderOffset = 0;
+      resetSliderThumb();
+      setExaminer('嗯，确实像个人类。');
+      setTimeout(showHoldView, 900);
+    } else {
+      var tries = ['差一点点，再来一次。', '嗯……角度好像不太对，再来。'];
+      msg.textContent = tries[sliderAttempts - 1];
+      sliderOffset = 0;
+      resetSliderThumb();
+      setExaminer('别急，慢慢来，我们都很有耐心。');
+    }
+  });
+
+  function showHoldView(){
+    $('#captcha-view').hidden = true;
+    $('#hold-view').hidden = false;
+    $('#hold-msg').textContent = '松开即失败';
+  }
+
+  function stopHold(){
+    if (holdInterval){ clearInterval(holdInterval); holdInterval = null; }
+    holdTimers.forEach(clearTimeout);
+    holdTimers.length = 0;
+    $('#hold-btn').classList.remove('holding');
+  }
+
+  function finishHold(){
+    holdOk = true;
+    stopHold();
+    var btn = $('#hold-btn');
+    $('#hold-bar').style.width = '100%';
+    btn.textContent = '通过 ✅';
+    btn.className = 'hold-btn done';
+    btn.disabled = true;
+    $('#hold-msg').textContent = '手抖检测：略微心虚，但通过 ✅';
+    setExaminer('手是真的手，通过。');
+    $('#to-scene-report').hidden = false;
+  }
+
+  function startHold(e){
+    if (holdOk) return;
+    e.preventDefault();
+    var btn = $('#hold-btn');
+    btn.classList.add('holding');
+    btn.textContent = '别松手…';
+    $('#hold-msg').textContent = '别松手，松了就前功尽弃。';
+    holdStart = performance.now();
+    setExaminer('对，就这样按住，别松手。');
+    try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+    if (holdInterval) clearInterval(holdInterval);
+    holdInterval = setInterval(function(){
+      var p = Math.min(1, (performance.now() - holdStart) / 3000);
+      $('#hold-bar').style.width = (p * 100) + '%';
+    }, 40);
+    holdTimers = [
+      setTimeout(function(){ if (!holdOk) btn.textContent = '快了快了…'; }, 1000),
+      setTimeout(function(){ if (!holdOk) btn.textContent = '手别抖…'; }, 2000),
+      setTimeout(function(){ if (!holdOk) finishHold(); }, 3000)
+    ];
+  }
+
+  function cancelHold(){
+    if (holdOk) return;
+    stopHold();
+    $('#hold-bar').style.width = '0%';
+    $('#hold-btn').className = 'hold-btn';
+    $('#hold-btn').textContent = '按住我';
+    $('#hold-msg').textContent = '松手了！心虚 +1，再来一次。';
+    setExaminer('松手了？心虚的表现。');
+  }
+
+  $('#hold-btn').addEventListener('pointerdown', startHold);
+  $('#hold-btn').addEventListener('pointerup', cancelHold);
+  $('#hold-btn').addEventListener('pointercancel', cancelHold);
+  $('#hold-btn').addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  $('#to-scene-report').addEventListener('click', function(){ showScene('scene-report'); });
+
+  /* ---------- 第四幕：99% 与红按钮 ---------- */
+  var reportInterval = null;
   var reportTimers = [];
+  var hesitateTimers = [];
+  var pressedRed = false, autoPassed = false;
+
+  function clearHesitate(){
+    hesitateTimers.forEach(clearTimeout);
+    hesitateTimers.length = 0;
+  }
+
+  function startHesitate(){
+    clearHesitate();
+    var tiny = $('#red-tiny');
+    tiny.textContent = '按了要负责';
+    hesitateTimers.push(setTimeout(function(){ tiny.textContent = '您已经盯着它看了 4 秒……'; }, 4000));
+    hesitateTimers.push(setTimeout(function(){ tiny.textContent = '7 秒了，手怎么还没动？'; }, 7000));
+    hesitateTimers.push(setTimeout(function(){ tiny.textContent = '检测到您意志坚定，系统替您按了。'; }, 10000));
+    hesitateTimers.push(setTimeout(function(){
+      autoPassed = true;
+      setExaminer('定力不错，系统替您按了。');
+      finishReport();
+    }, 11200));
+  }
 
   function startReport(){
     reportTimers.forEach(clearTimeout);
     reportTimers.length = 0;
-    cancelAnimationFrame(reportRaf);
+    if (reportInterval){ clearInterval(reportInterval); reportInterval = null; }
+    clearHesitate();
+    pressedRed = false;
+    autoPassed = false;
+    $('#calm-note').hidden = true;
+    setExaminer('最后一步了，真的。');
     $('#report-loading').hidden = false;
     $('#report-result').hidden = true;
     $('#red-wrap').hidden = true;
@@ -629,29 +878,36 @@ p{line-height:1.75}
     rt.disabled = false;
     var bar = $('#report-bar'), pct = $('#report-pct');
     var dur = 2200, t0 = performance.now();
-    function tick(now){
-      var p = Math.min(1, (now - t0) / dur);
+    reportInterval = setInterval(function(){
+      var p = Math.min(1, (performance.now() - t0) / dur);
       var val = Math.min(99, Math.floor(p * 99));
       bar.style.width = val + '%';
       pct.textContent = String(val);
-      if (p < 1){
-        reportRaf = requestAnimationFrame(tick);
-      } else {
+      if (p >= 1){
+        clearInterval(reportInterval);
+        reportInterval = null;
         bar.style.width = '99%';
         pct.textContent = '99';
         reportTimers.push(setTimeout(function(){
           $('#report-stall').textContent = '嗯？卡在 99% 了。';
           reportTimers.push(setTimeout(function(){
             $('#red-wrap').hidden = false;
+            $('#red-tiny').textContent = '按了要负责';
+            setExaminer('按不按，这是个问题。');
+            startHesitate();
           }, 650));
         }, 320));
       }
-    }
-    reportRaf = requestAnimationFrame(tick);
+    }, 30);
   }
 
   function finishReport(){
     if (!$('#report-result').hidden) return;
+    clearHesitate();
+    $('#fail-note').textContent = pressedRed
+      ? '报告生成失败，因为您按了不该按的按钮。'
+      : '报告生成失败，因为您居然真的没按？系统只好替您按了。';
+    $('#calm-note').hidden = !autoPassed;
     var flash = $('#flash');
     flash.classList.remove('go');
     void flash.offsetWidth;
@@ -666,13 +922,12 @@ p{line-height:1.75}
     }, 200);
   }
 
-  $('#red-btn').addEventListener('click', finishReport);
-
-  /* 不按红按钮也能继续，这里给个隐身出口 */
-  $('#skip-btn').addEventListener('click', function(){
+  $('#red-btn').addEventListener('click', function(){
     if (!$('#report-result').hidden) return;
-    $('#skip-hint').textContent = '好吧，看来您不是自愿的……那也得做完体检。';
-    setTimeout(finishReport, 800);
+    pressedRed = true;
+    clearHesitate();
+    setExaminer('早就说了，按了要负责。');
+    finishReport();
   });
 
   /* 彩蛋 A：连点「待提高」5 次 */
@@ -714,6 +969,7 @@ p{line-height:1.75}
   var twistTimer = 0;
 
   function startTwist(){
+    setExaminer('演完了，谢谢观看。');
     clearTimeout(twistTimer);
     var lines = $$('#twist-lines > p');
     lines.forEach(function(el){ el.classList.remove('show'); });
@@ -795,6 +1051,8 @@ p{line-height:1.75}
   var secretClicks = 0;
   function startEnding(){
     secretClicks = 0;
+    $('#calm-badge').hidden = !autoPassed;
+    setExaminer('欢迎下次再来上当。');
   }
   $('#secret-line').addEventListener('click', function(){
     secretClicks++;
