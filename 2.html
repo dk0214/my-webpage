@@ -221,7 +221,7 @@ p{line-height:1.75}
   <div class="examiner">
     <div class="ex-avatar">🤖</div>
     <div class="ex-wrap">
-      <div class="ex-name">体检官 <span id="ex-no">2026</span></div>
+      <div class="ex-name">体检官 <span id="ex-no">…</span></div>
       <div class="ex-bubble" id="examiner-text">样本已接入，体检马上开始，祝您好运。</div>
     </div>
   </div>
@@ -314,7 +314,7 @@ p{line-height:1.75}
       <div class="report-card">
         <div class="report-head"><span>人类受骗研究中心</span><span class="stamp">已受理</span></div>
         <h3>免费防整蛊体检报告</h3>
-        <p class="muted small" id="report-meta">样本编号：2026　姓名：自愿样本</p>
+        <p class="muted small" id="report-meta">样本编号：—　姓名：自愿样本</p>
         <ul class="scores">
           <li>
             <div class="srow"><span>反应速度</span><b>3 分</b></div>
@@ -396,6 +396,10 @@ p{line-height:1.75}
   var COUNTER_URL = 'https://abacus.jasoncameron.dev/hit/you-nai-xiao-gen-ban/prank-samples';
   var sampleNo = 2026;
   var counterFinal = false;
+  function setExaminerNo(){
+    var exEl = $('#ex-no');
+    if (exEl) exEl.textContent = String(sampleNo);
+  }
   try {
     var cachedNo = parseInt(localStorage.getItem('prank_sample_cache') || '0', 10);
     if (cachedNo >= 2026) sampleNo = cachedNo;
@@ -408,9 +412,10 @@ p{line-height:1.75}
         var v = parseInt(d && d.value, 10);
         if (!counterFinal && v > 0){
           sampleNo = 2025 + v;
+          setExaminerNo();
           try { localStorage.setItem('prank_sample_cache', String(sampleNo)); } catch (e2) {}
         }
-      }).catch(function(){})
+      }).catch(function(){ setExaminerNo(); })
     : Promise.resolve();
 
   /* ---------- 体检官 ---------- */
@@ -483,8 +488,7 @@ p{line-height:1.75}
       if (k === 3){
         await Promise.race([counterReady, new Promise(function(r){ setTimeout(r, 1500); })]);
         counterFinal = true;
-        var exNo = $('#ex-no');
-        if (exNo) exNo.textContent = String(sampleNo);
+        setExaminerNo();
         lines[3] = { t:'恭喜，您被选为「人类受骗研究中心」第 ' + sampleNo + ' 号样本。', c:'hl' };
       }
       var div = document.createElement('div');
