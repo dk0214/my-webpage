@@ -122,6 +122,8 @@ p{line-height:1.75}
 .red-btn:active{transform:scale(.97)}
 @keyframes redPulse{0%,100%{box-shadow:0 14px 40px rgba(255,61,92,.4),inset 0 -4px 0 rgba(0,0,0,.18)}50%{box-shadow:0 14px 54px rgba(255,61,92,.7),inset 0 -4px 0 rgba(0,0,0,.18)}}
 .tiny{font-size:11px;color:#6b7690;margin:10px 0 0;text-align:center}
+.skip-btn{margin-top:14px;background:none;border:none;font-family:inherit;font-size:13px;color:#6b7690;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 8px}
+.skip-btn:hover{color:#9aa6bf}
 .report-card{border:1px solid #2c3650;border-radius:18px;padding:18px 16px;background:linear-gradient(160deg,#161c2c,#10141f)}
 .report-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);letter-spacing:1px}
 .stamp{color:var(--danger);border:1px solid rgba(255,59,92,.5);padding:2px 8px;border-radius:6px;transform:rotate(6deg);font-weight:700;letter-spacing:0}
@@ -248,6 +250,8 @@ p{line-height:1.75}
         <p class="warning">就差最后一步：请按下红色按钮完成体检。</p>
         <button class="red-btn" id="red-btn">不要按</button>
         <p class="tiny">按了要负责</p>
+        <button class="skip-btn" id="skip-btn">我就不按，跳过这一步</button>
+        <p class="tiny" id="skip-hint"></p>
       </div>
     </div>
     <div id="report-result" hidden>
@@ -646,7 +650,7 @@ p{line-height:1.75}
     reportRaf = requestAnimationFrame(tick);
   }
 
-  $('#red-btn').addEventListener('click', function(){
+  function finishReport(){
     if (!$('#report-result').hidden) return;
     var flash = $('#flash');
     flash.classList.remove('go');
@@ -660,6 +664,15 @@ p{line-height:1.75}
       void r.offsetWidth;
       r.classList.add('fade');
     }, 200);
+  }
+
+  $('#red-btn').addEventListener('click', finishReport);
+
+  /* 不按红按钮也能继续，这里给个隐身出口 */
+  $('#skip-btn').addEventListener('click', function(){
+    if (!$('#report-result').hidden) return;
+    $('#skip-hint').textContent = '好吧，看来您不是自愿的……那也得做完体检。';
+    setTimeout(finishReport, 800);
   });
 
   /* 彩蛋 A：连点「待提高」5 次 */
